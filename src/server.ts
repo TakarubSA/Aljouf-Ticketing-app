@@ -1,6 +1,6 @@
 import "dotenv/config";
 import Fastify from "fastify";
-import { fail, getOrder } from "./controllers/order.controller.js";
+import { fail, getComment, getOrder } from "./controllers/order.controller.js";
 
 const app = Fastify({ logger: true });
 
@@ -12,5 +12,6 @@ app.setErrorHandler((error, req, reply) => {
 
 app.get("/", async () => ({ success: true, message: "AlJouf API is running" }));
 app.get("/myresource/getOrder/:id", getOrder);
+app.get("/myresource/comment/:id", getComment);
 
 await app.listen({ port: Number(process.env.PORT || 3000), host: "0.0.0.0" });
