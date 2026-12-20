@@ -30,5 +30,5 @@ export async function getOrder(req: Req, reply: FastifyReply) {
   }
 
   // Case 1: order has AWB, tracking URL and status
-  return { success: true, status: 200, data: { comment, AWB, TrackingUrl } };
+  return { success: true, status: 200, data: {...tracking} };
 }
